@@ -1,0 +1,44 @@
+[Info]
+Description = License file for LEADTOOLS SDK
+Javascript License
+Server License (Not Activated)
+Max number of machines:
+- Production: 4
+- Failover/DR: 0
+- Test/Staging/QA: 0
+- Build: 0
+- Development: 0
+
+[Customer]
+Company = PT Ferrizaque Mandiri Utama
+Application = FERIZZA RICS PACS
+LEADContact = licensing@leadtools.com
+UserContact = indro2605@gmail.com
+
+[Product]
+Version = 22.0
+PurchaseDate = 10/5/2021
+Product1 = MEDST22 JS Only (4 URLs)
+
+[Unlocks]
+Basic
+Annotations
+Svg
+Document
+Jbig2
+Document Writers
+Medical
+Medical 3d
+Dicom Communication
+Hl7
+
+[Domain Locks]
+Lock = (default)
+Lock = (development)
+Lock = Contains(wavahusada.com)
+Lock = Contains(rsudslamet.com)
+Lock = Contains(tangerangkota.go.id)
+Lock = Contains(rsham.co.id)
+
+[JSLicense]
+License = {"ver":"3.0","code":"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"}

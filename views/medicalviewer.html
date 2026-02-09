@@ -1,0 +1,82 @@
+﻿<tabset id="ltTabWrapper" class="vbox boxItem" style="height:100%; width:100%">
+    <tab class="vbox boxItem" ng-repeat="tab in tabs" active="tab.active" disabled="tab.disabled" select="tabSelected(tab)" ng-show="tab.visible">
+        <tab-heading>
+            {{tab.title}} <button ng-show="tab.canDelete" ng-click="deleteTab(tab.id, $event)" class="tab-button"><span class="fa fa-times"></span></button>
+        </tab-heading>
+        <div class="vbox boxItem" ng-include="tab.templateUrl" ng-controller="tab.controller" ng-init="tabId=tab.id" ng-show="tab.visible" style="width:100%"></div>
+    </tab>
+    <li class="dropdown pull-right" ng-show="isNotTemp()" style="width: 55px;">
+        <a class="dropdown-toggle" href="javascript:void(0)"><i class="fa fa-user"></i><b class="caret"></b></a>
+        <ul class="dropdown-menu multi-level" role="menu" aria-labelledby="dropdownMenu">
+            <li>
+                <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+                    <div class="info">
+                        <h3 style="text-align:center;font-family:'Comic Sans MS'">~ {{ user }} ~</h3>
+                    </div>
+                </div>
+            </li>
+            <li class="divider"></li>
+            <!--<li>
+                <a href="javascript:void(0)" tabindex="-1" ng-click="doDashboard(this.files)"><i class="fa fa-chain"></i> Dashboard</a>
+            </li>-->
+            <li>
+                <a href="javascript:void(0)" tabindex="-1" ng-click="doTemplate(this.files)"><i class="fa fa-sticky-note"></i> Template Exp.</a>
+            </li>
+            <li class="divider"></li>
+            <li><a href="javascript:void(0)" tabindex="-1" ng-click="openChangePassword()"><i class="fa fa-key"></i> {{ 'PASSWORD' | translate}}</a></li>
+            <!--
+        <li><a href="javascript:void(0)" tabindex="-1" ng-click="openPermissionsManagement()" ng-show="canManagePermissions()"><i class="fa fa-user-secret"></i> {{ 'PERMISSIONS' | translate}}&nbsp;{{ 'MANAGEMENT' | translate}}</a></li>
+        <li class="divider" ng-show="canManageAccessRights()"></li>
+        <li><a href="javascript:void(0)" tabindex="-1" ng-click="openRolePatientsAccessManagement()" ng-show="canManageAccessRights()"><i class="fa fa-user-times"></i> {{ "ROLE" | translate}}&nbsp;{{ "PATIENT" | translate}}&nbsp;{{ "RIGHTS" | translate}}</a></li>
+        <li><a href="javascript:void(0)" tabindex="-1" ng-click="openUserPatientsAccessManagement()" ng-show="canManageAccessRights()"><i class="fa fa-user"></i> {{ "USER" | translate}}&nbsp;{{ "PATIENT" | translate}}&nbsp;{{ "RIGHTS" | translate}}</a></li>
+        <li class="divider" ng-show="canManagePermissions() && !canManageRemotePacs()"></li>
+        <li><a tabindex="-1" href="javascript:void(0)" ng-click="openAdminGlobal()" ng-show="isAdmin()"><i class="fa fa-globe"></i> {{ 'CONFIG' | translate }}&nbsp;{{ 'ADMIN' | translate }}&nbsp;{{'OPTIONS' | translate}}</a></li>
+        <li><a tabindex="-1" href="javascript:void(0)" ng-click="openAdminOverlay()" ng-show="isAdmin()"><i class="fa fa-toggle-on"></i> {{ 'CONFIG' | translate }}&nbsp;{{ 'ADMIN' | translate }}&nbsp;{{'OVERLAYS' | translate}}</a></li>
+        <li><a tabindex="-1" href="javascript:void(0)" ng-click="openAdminToolbar()" ng-show="isAdmin()"><i class="fa fa-toggle-off"></i> {{ 'CONFIG' | translate }}&nbsp;{{ 'ADMIN' | translate }}&nbsp;{{'TOOLBAR' | translate}}</a></li>
+        <li><a tabindex="-1" href="javascript:void(0)" ng-click="clearCachedObjects()" ng-show="canDeleteCache()"><i class="fa fa-refresh"></i> {{ 'CLEAR' | translate }}&nbsp;{{ 'CACHE' | translate }}</a></li>
+        <li class="divider" ng-show="canManageRemotePacs()"></li>
+        <li><a tabindex="-1" href="javascript:void(0)" ng-click="openRemotePacs()" ng-show="canManageRemotePacs()"><i class="fa fa-connectdevelop"></i> {{ 'CONFIG' | translate }}&nbsp;{{ 'REMOTE' | translate }}&nbsp;{{'PACS' | translate}}</a></li>
+        <li><a tabindex="-1" href="javascript:void(0)" ng-click="openRemoteWado()" ng-show="canManageRemotePacs()"><i class="fa fa-bitbucket"></i> {{ 'CONFIG' | translate }}&nbsp;{{ 'REMOTE' | translate }}&nbsp;{{'WADO' | translate}}</a></li>
+        <li class="divider" ng-show="canShowTemplates()"></li>
+        <li><a tabindex="-1" href="javascript:void(0)" ng-click="openTemplateEditor()" ng-show="canShowTemplates()"><i class="fa fa-circle-o-notch"></i> {{ 'TEMPLATE' | translate }}&nbsp;{{'EDITOR' | translate}}</a></li>
+        <li><a href="javascript:void(0)" ng-click="themeDialog()"><i class="fa fa-question-circle"></i> {{ 'Theme' | translate}}</a></li>
+        <li class="divider" ng-show="canCalibrateMonitor()"></li>
+        <li><a href="javascript:void(0)" ng-click="openAdminCalibration()" ng-show="canCalibrateMonitor()"><i class="fa fa-chain"></i> {{ 'CALIBRATE_MONITOR' | translate}}</a></li>
+        <li class="divider" ng-show="canManagePermissions() || isAdmin()"></li>
+    -->
+            <li><a href="javascript:void(0)" ng-click="logout()"><i class="fa fa-paper-plane"></i> {{ 'LOG_OUT' | translate}}</a></li>
+            <li class="divider" ng-show="true"></li>
+            <li><a href="javascript:void(0)" ng-click="aboutDialog()"><i class="fa fa-windows"></i> {{ 'ABOUTDIALOG' | translate}}</a></li>
+
+        </ul>
+    </li>
+    <li class="pull-right">
+        <a href="javascript:void(0)" ng-click="doUpload(this.files)" ng-show="canStore() && isNotTemp()" style="width: 55px;"><i class="fa fa-upload"></i></a>
+    </li>
+    <!--
+        <li class="pull-right">
+            <a href="javascript:void(0)" ng-click="doSend(this.files)" ng-show="canSharePatients() && canSend()" id="" style="border-top: 2px solid #5ba2f3">{{ 'EMAIL' | translate}}&nbsp;<i class="fa fa-envelope"></i></a>
+        </li>
+    -->
+    <li class="pull-right">
+        <a href="javascript:void(0)" ng-click="doExpertise(this.files)" ng-show="isNotTemp()" title="Expertise" style="width: 55px;"><i class="fa fa-pencil-square-o"></i></a>
+    </li>
+    <!--
+    <li class="pull-right">
+        <a href="javascript:void(0)" ng-click="doTemplate(this.files)" ng-show="isNotTemp()" title="Template Expertise" style="width: 55px;"><i class="fa fa-list"></i></a>
+    </li>
+    -->
+    <!--
+    <li class="pull-right">
+        <a href="javascript:void(0)" ng-click="doDashboard(this.files)" ng-show="isNotTemp()" title="Dashboard" style="width: 55px;"><i class="fa fa-chain"></i></a>
+    </li>
+    -->
+    <li class="pull-right">
+        <a href="javascript:void(0)" ng-click="doQRCode(this.files)" ng-show="isNotTemp()" title="QR Code" style="width: 55px;"><i class="fa fa-barcode"></i></a>
+    </li>
+</tabset>
+
+<div id="kendodashboard"></div>
+<!--<div id="kendoqr"></div>-->
+<!--<div id="kendoexpertise"></div>-->
+<div id="kendotemplate"></div>

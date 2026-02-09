@@ -1,0 +1,891 @@
+﻿<!--6 digit authentication. window-->
+<div class="login-dark">
+
+    <div class="verify" ng-show="enableTwoFactorsAuthentication">
+
+        <div class="authenticaion-box">
+            <div class="security-code-title">SECURITY CODE</div>
+            <label class="security-label">Please enter the 6 characters code that has been sent to {{phoneNumber}}  <p class="sendAgainLink" ng-click="sendAgain()">Send Again</p></label>
+
+            <table class="code-table">
+                <tr ng-show="supportsTouch">
+                    <td><input type="text" class="symbolBox alternateSymbolInput" id="sixSymbolText" oncontextmenu="event.stopPropagation(); return true;" maxlength="6" /></td>
+                </tr>
+                <tr ng-show="!supportsTouch" class="code-input-row">
+                    <td><div contenteditable="true" tabindex="1" class="symbolBox" id="key1" oncontextmenu="event.stopPropagation(); return true;" ng-paste="pasteHandler($event)" ng-keypress="keyPressed($event)" ng-keydown="keyDown($event)"></div></td>
+                    <td><div contenteditable="true" class="symbolBox separator"><div id="sep1" ng-click="sepclick($event)">-</div></div></td>
+                    <td><div contenteditable="true" tabindex="2" class="symbolBox" id="key2" oncontextmenu="event.stopPropagation(); return true;" ng-paste="pasteHandler($event)" ng-keypress="keyPressed($event)" ng-keydown="keyDown($event)"></div></td>
+                    <td><div contenteditable="true" class="symbolBox separator"><div id="sep2" ng-click="sepclick($event)">-</div></div></td>
+                    <td><div contenteditable="true" tabindex="3" class="symbolBox" id="key3" oncontextmenu="event.stopPropagation(); return true;" ng-paste="pasteHandler($event)" ng-keypress="keyPressed($event)" ng-keydown="keyDown($event)"></div></td>
+                    <td><div contenteditable="true" class="symbolBox separator"><div id="sep3" ng-click="sepclick($event)">-</div></div></td>
+                    <td><div contenteditable="true" tabindex="4" class="symbolBox" id="key4" oncontextmenu="event.stopPropagation(); return true;" ng-paste="pasteHandler($event)" ng-keypress="keyPressed($event)" ng-keydown="keyDown($event)"></div></td>
+                    <td><div contenteditable="true" class="symbolBox separator"><div id="sep4" ng-click="sepclick($event)">-</div></div></td>
+                    <td><div contenteditable="true" tabindex="5" class="symbolBox" id="key5" oncontextmenu="event.stopPropagation(); return true;" ng-paste="pasteHandler($event)" ng-keypress="keyPressed($event)" ng-keydown="keyDown($event)"></div></td>
+                    <td><div contenteditable="true" class="symbolBox separator"><div id="sep5" ng-click="sepclick($event)">-</div></div></td>
+                    <td><div contenteditable="true" tabindex="6" class="symbolBox" id="key6" oncontextmenu="event.stopPropagation(); return true;" ng-paste="pasteHandler($event)" ng-keypress="keyPressed($event)" ng-keydown="keyDown($event)"></div></td>
+                </tr>
+            </table>
+            <label class="error-message">{{codeInvalid}}</label>
+            <div id="tempAuthenticaionLoading" class="dot-flashing" style="visibility:hidden;"> </div>
+            <input id="tempAuthenticaionSubmitButton" class="login-button" type="button" ng-click="sixDigitSubmit()" value="Submit" />
+        </div>
+    </div>
+
+    <div class="url-invalid-container" ng-show="!enableTwoFactorsAuthentication">
+        <label class="url-invalid-message">{{urlInvalid}}</label>
+    </div>
+
+    <form name="form" novalidate shake-that submitted="submitted" ng-submit="submit()">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="logo-container">
+                    <img src="images/logo.png" alt="PACS Logo" class="medical-icon" />
+                </div>
+                <h1 class="system-title">OBIT Medical Viewer</h1>
+                <p class="system-subtitle">Picture Archiving and Communication System</p>
+            </div>
+
+            <div class="alert alert-danger" ng-hide="!Invalid">
+                {{authenticationMessage}}
+            </div>
+
+            <div class="form-content">
+                <div class="form-group" ng-class="{'has-error': form.username.$invalid && submitted}">
+                    <label class="form-label">Username</label>
+                    <div class="input-wrapper">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M12 11C14.2091 11 16 9.20914 16 7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7C8 9.20914 9.79086 11 12 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <input type="text"
+                               class="form-control text-field login-username"
+                               id="username"
+                               name="username"
+                               placeholder="Enter your username"
+                               ng-model="Username"
+                               required
+                               autofocus
+                               autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="form-group" ng-class="{'has-error': form.password.$invalid && submitted}">
+                    <label class="form-label">Password</label>
+                    <div class="input-wrapper">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 11H5C3.89543 11 3 11.8954 3 13V20C3 21.1046 3.89543 22 5 22H19C20.1046 22 21 21.1046 21 20V13C21 11.8954 20.1046 11 19 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M7 11V7C7 5.67392 7.52678 4.40215 8.46447 3.46447C9.40215 2.52678 10.6739 2 12 2C13.3261 2 14.5979 2.52678 15.5355 3.46447C16.4732 4.40215 17 5.67392 17 7V11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <input type="password"
+                               class="form-control text-field"
+                               id="password"
+                               name="password"
+                               placeholder="Enter your password"
+                               ng-model="Password"
+                               required>
+                    </div>
+                </div>
+
+                <div class="remember-me-container">
+                    <label class="checkbox-container">
+                        <input type="checkbox" ng-model="RememberMe">
+                        <span class="checkmark"></span>
+                        <span class="checkbox-label">Remember me</span>
+                    </label>
+                </div>
+
+                <div class="stage">
+                    <div id="loginloading" class="dot-flashing" style="visibility:hidden;"></div>
+                    <button id="submitButton" type="submit" class="login-button">
+                        <span>Sign In</span>
+                        <svg class="button-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="divider" ng-show="shibbolethIsEnabled||oktaIsEnabled">
+                    <span>or continue with</span>
+                </div>
+
+                <div class="sso-buttons" ng-show="shibbolethIsEnabled||oktaIsEnabled">
+                    <div class="sso-button-wrapper" ng-show="oktaIsEnabled">
+                        <button type="button" class="sso-button" ng-click="loginOkta();$event.stopPropagation(); $event.preventDefault();">
+                            <span class="okta-icon"></span>
+                            <span>Sign in with Okta</span>
+                        </button>
+                        <button class="help-button" ng-show="oktaHelpIsEnabled" ng-click="loginOktaHelp(); $event.stopPropagation(); $event.preventDefault();" data-toggle="tooltip" title="Learn about Okta sign-in">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M12 16V12M12 8H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="sso-button-wrapper" ng-show="shibbolethIsEnabled">
+                        <button type="button" class="sso-button" ng-click="loginShibboleth();$event.stopPropagation(); $event.preventDefault();">
+                            <span class="shibboleth-icon"></span>
+                            <span>Sign in with Shibboleth</span>
+                        </button>
+                        <button class="help-button" ng-click="loginShibbolethHelp(); $event.stopPropagation(); $event.preventDefault();" data-toggle="tooltip" title="Learn about Shibboleth sign-in">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M12 16V12M12 8H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="login-footer">
+                <p class="hospital-name">OBIT PACS</p><br />
+                <p class="tagline">~ Kami Indonesia ~</p>
+            </div>
+        </div>
+    </form>
+
+    <div class="alert alert-success message" ng-show="showMessage">Well done!</div>
+</div>
+
+<style type="text/css">
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    .login-dark {
+        background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+        min-height: 100vh;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .login-dark::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+
+    @keyframes pulse {
+        0%, 100% {
+            transform: scale(1);
+            opacity: 0.5;
+        }
+
+        50% {
+            transform: scale(1.1);
+            opacity: 0.3;
+        }
+    }
+
+    .login-dark form {
+        width: 100%;
+        max-width: 440px;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(20px);
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        position: relative;
+        z-index: 1;
+        animation: slideUp 0.5s ease-out;
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .login-container {
+        padding: 40px 35px;
+    }
+
+    .login-header {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .logo-container {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0px);
+        }
+
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+
+    .medical-icon {
+        width: 60px;
+        height: 60px;
+        object-fit: contain;
+    }
+
+    .system-title {
+        font-size: 28px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 8px;
+        letter-spacing: -0.5px;
+    }
+
+    .system-subtitle {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.6);
+        font-weight: 400;
+        letter-spacing: 0.5px;
+    }
+
+    .form-content {
+        margin-bottom: 25px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        display: block;
+        font-size: 13px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 8px;
+        letter-spacing: 0.3px;
+    }
+
+    .input-wrapper {
+        position: relative;
+    }
+
+    .input-icon {
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 20px;
+        height: 20px;
+        color: rgba(255, 255, 255, 0.4);
+        pointer-events: none;
+        transition: color 0.3s ease;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 14px 16px 14px 48px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        color: #ffffff;
+        font-size: 14px;
+        transition: all 0.3s ease;
+        outline: none;
+    }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+
+            .form-control:focus + .input-icon {
+                color: #667eea;
+            }
+
+    .input-wrapper:focus-within .input-icon {
+        color: #667eea;
+    }
+
+    .remember-me-container {
+        margin-bottom: 25px;
+    }
+
+    .checkbox-container {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        user-select: none;
+        position: relative;
+        padding-left: 32px;
+    }
+
+        .checkbox-container input[type="checkbox"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0;
+            width: 0;
+        }
+
+        .checkbox-container .checkmark {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 20px;
+            width: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox-container:hover .checkmark {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .checkbox-container input:checked ~ .checkmark {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: #667eea;
+        }
+
+        .checkbox-container .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+            left: 6px;
+            top: 2px;
+            width: 5px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .checkbox-container input:checked ~ .checkmark:after {
+            display: block;
+        }
+
+    .checkbox-label {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.7);
+    }
+
+    .login-button {
+        width: 100%;
+        padding: 14px 24px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        border-radius: 12px;
+        color: white;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .login-button:active {
+            transform: translateY(0);
+        }
+
+    .button-icon {
+        width: 20px;
+        height: 20px;
+    }
+
+    .divider {
+        position: relative;
+        text-align: center;
+        margin: 30px 0;
+    }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .divider span {
+            position: relative;
+            display: inline-block;
+            padding: 0 15px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.5);
+            letter-spacing: 0.5px;
+        }
+
+    .sso-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .sso-button-wrapper {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .sso-button {
+        flex: 1;
+        padding: 12px 20px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+        .sso-button:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateX(3px);
+        }
+
+    .help-button {
+        width: 36px;
+        height: 36px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        color: rgba(255, 255, 255, 0.6);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        padding: 0;
+    }
+
+        .help-button svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .help-button:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+    .login-footer {
+        text-align: center;
+        padding-top: 25px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .hospital-name {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 5px;
+        font-weight: 500;
+    }
+
+    .tagline {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.4);
+        font-style: italic;
+    }
+
+    .alert-danger {
+        background: rgba(239, 68, 68, 0.15);
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        color: #fca5a5;
+        padding: 12px 16px;
+        border-radius: 12px;
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+
+    .has-error .form-control {
+        border-color: rgba(239, 68, 68, 0.5);
+        background: rgba(239, 68, 68, 0.05);
+    }
+
+    /* Two Factor Authentication Styles */
+    .verify {
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .authenticaion-box {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(20px);
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 40px;
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    }
+
+    .security-code-title {
+        font-family: sans-serif;
+        font-size: 32px;
+        text-align: center;
+        margin-bottom: 30px;
+        letter-spacing: 8px;
+        color: #ffffff;
+        font-weight: 700;
+    }
+
+    .security-label {
+        display: block;
+        text-align: center;
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 14px;
+        margin-bottom: 30px;
+        line-height: 1.6;
+    }
+
+    .sendAgainLink {
+        display: inline;
+        text-decoration: underline;
+        cursor: pointer;
+        color: #667eea;
+        transition: color 0.3s ease;
+    }
+
+        .sendAgainLink:hover {
+            color: #764ba2;
+        }
+
+    .code-table {
+        width: 100%;
+        margin: 0 auto 20px;
+        border: none;
+    }
+
+    .code-input-row {
+        background: transparent;
+    }
+
+        .code-input-row td {
+            position: relative;
+            padding: 5px;
+        }
+
+    .symbolBox {
+        width: 50px;
+        height: 60px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        border-radius: 12px;
+        color: white;
+        font-size: 24px;
+        text-align: center;
+        line-height: 60px;
+        transition: all 0.3s ease;
+        cursor: text;
+    }
+
+        .symbolBox:focus {
+            outline: none;
+            border-color: #667eea;
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+
+        .symbolBox.separator {
+            width: 24px;
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.3);
+            pointer-events: none;
+        }
+
+    .alternateSymbolInput {
+        width: 100%;
+        padding: 14px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        border-radius: 12px;
+        color: white;
+        font-size: 20px;
+        text-align: center;
+        letter-spacing: 10px;
+    }
+
+        .alternateSymbolInput:focus {
+            outline: none;
+            border-color: #667eea;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+    .error-message {
+        display: block;
+        text-align: center;
+        color: #fca5a5;
+        font-size: 13px;
+        margin-bottom: 20px;
+        min-height: 20px;
+    }
+
+    .url-invalid-container {
+        position: absolute;
+        width: 100%;
+        height: auto;
+        margin-top: 20px;
+        text-align: center;
+    }
+
+    .url-invalid-message {
+        margin-top: 20px;
+        font-size: 24px;
+        color: #ef4444;
+        font-weight: 600;
+    }
+
+    .dot-flashing {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 10px 0;
+    }
+
+        .dot-flashing::before,
+        .dot-flashing::after,
+        .dot-flashing {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #667eea;
+            animation: dotFlashing 1s infinite linear alternate;
+        }
+
+            .dot-flashing::before,
+            .dot-flashing::after {
+                content: '';
+                display: inline-block;
+                margin: 0 5px;
+            }
+
+            .dot-flashing::before {
+                animation-delay: 0s;
+            }
+
+            .dot-flashing::after {
+                animation-delay: 1s;
+            }
+
+    @keyframes dotFlashing {
+        0% {
+            opacity: 0.2;
+        }
+
+        100% {
+            opacity: 1;
+        }
+    }
+
+    .message {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: rgba(34, 197, 94, 0.15);
+        border: 1px solid rgba(34, 197, 94, 0.3);
+        color: #86efac;
+        padding: 12px 20px;
+        border-radius: 12px;
+        font-size: 14px;
+        z-index: 1000;
+        animation: slideInRight 0.5s ease-out;
+    }
+
+    @keyframes slideInRight {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .login-container {
+            padding: 30px 25px;
+        }
+
+        .system-title {
+            font-size: 24px;
+        }
+
+        .system-subtitle {
+            font-size: 12px;
+        }
+
+        .logo-container {
+            width: 70px;
+            height: 70px;
+        }
+
+        .medical-icon {
+            width: 50px;
+            height: 50px;
+        }
+
+        .authenticaion-box {
+            padding: 30px 20px;
+        }
+
+        .security-code-title {
+            font-size: 24px;
+            letter-spacing: 6px;
+        }
+
+        .symbolBox {
+            width: 40px;
+            height: 50px;
+            font-size: 20px;
+            line-height: 50px;
+        }
+
+        .code-input-row td {
+            padding: 3px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .login-dark {
+            padding: 15px;
+        }
+
+            .login-dark form {
+                max-width: 100%;
+            }
+
+        .login-container {
+            padding: 25px 20px;
+        }
+
+        .system-title {
+            font-size: 20px;
+        }
+
+        .logo-container {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 15px;
+        }
+
+        .medical-icon {
+            width: 45px;
+            height: 45px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .sso-button-wrapper {
+            flex-direction: column;
+        }
+
+        .sso-button {
+            width: 100%;
+        }
+
+        .help-button {
+            width: 100%;
+            height: 40px;
+        }
+
+        .symbolBox {
+            width: 35px;
+            height: 45px;
+            font-size: 18px;
+            line-height: 45px;
+        }
+
+            .symbolBox.separator {
+                width: 15px;
+                font-size: 14px;
+            }
+
+        .security-code-title {
+            font-size: 20px;
+            letter-spacing: 4px;
+        }
+    }
+
+    /* Additional styling for Okta and Shibboleth icons */
+    .okta-icon,
+    .shibboleth-icon {
+        width: 24px;
+        height: 24px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 6px;
+        display: inline-block;
+    }
+
+    /* Focus visible for accessibility */
+    *:focus-visible {
+        outline: 2px solid #667eea;
+        outline-offset: 2px;
+    }
+
+    /* Smooth scrollbar */
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.05);
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 4px;
+    }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+</style>

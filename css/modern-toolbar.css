@@ -1,0 +1,60 @@
+﻿/* ======== MODERN VISUAL EFFECTS ======== */
+
+.ToolBar {
+    backdrop-filter: blur(12px) saturate(180%);
+}
+
+.toolBarItem {
+    position: relative;
+    overflow: hidden;
+}
+
+    .toolBarItem::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        opacity: 0;
+        transition: opacity 0.25s ease;
+        background: radial-gradient(circle at center, rgba(59,130,246,0.3) 0%, transparent 70%);
+    }
+
+    .toolBarItem:hover::after {
+        opacity: 1;
+    }
+
+    .toolBarItem::before {
+        display: block;
+        width: 24px;
+        height: 24px;
+    }
+
+    .toolBarItem::before,
+    .toolBarItem svg {
+        filter: drop-shadow(0 1px 1px rgba(0,0,0,0.4));
+    }
+
+    /* Tooltip */
+    .toolBarItem::tooltip {
+        color: #e2e8f0;
+    }
+
+/* Optional: Light mode */
+@media (prefers-color-scheme: light) {
+    .ToolBar {
+        background: linear-gradient(135deg, #f9fafb, #e5e7eb);
+    }
+
+    .toolBarItem {
+        background: rgba(255, 255, 255, 0.8);
+        border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+        .toolBarItem:hover {
+            background: rgba(59, 130, 246, 0.15);
+        }
+}
+
+.toolBarItem {
+    background-image: inherit !important;
+}

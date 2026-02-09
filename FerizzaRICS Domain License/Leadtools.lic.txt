@@ -1,0 +1,46 @@
+[Info]
+Description = License file for LEADTOOLS SDK
+Javascript License
+Server License (Not Activated)
+Max number of machines:
+- Production: 1
+- Failover/DR: 0
+- Test/Staging/QA: 0
+- Build: 0
+- Development: 0
+
+[Customer]
+Company = PT Ferrizaque Mandiri Utama
+Application = internal medical application
+LEADContact = licensing@leadtools.com
+UserContact = indro2605@gmail.com
+
+[Product]
+Version = 22.0
+PurchaseDate = 10/5/2021
+Product1 = MEDST22
+
+[Unlocks]
+Basic
+Annotations
+Svg
+Document
+Raster Pdf Read
+Raster Pdf Save
+Pdf Advanced
+Jbig2
+Document Writers
+Document Writers Pdf
+Medical
+Medical 3d
+Dicom Communication
+Ccow
+Hl7
+
+[Domain Locks]
+Lock = (default)
+Lock = (development)
+Lock = Contains(ferizzarics.com)
+
+[JSLicense]
+License = {"ver":"3.0","code":"Rcg/u5XohC32PQxixP6Q/AKOA/SCxnW0329hkDNCJa5lA1OcEKjAnx253zn77Qf/pMHCwKL0Paur7sT2dFevja6mosu5T5DcU5bQh/bEqPGydWGFWzW21iDMCJ1Ob/D1whd+UsEU52vMcJC7iQx3ITKHegagCmmy4cLp2c6/5jTKa9G6bt+N5WbqwUe9MARbPGammXFpJpcSxh/wivX+6/hGMXP3TglXeAmlDLrXoI8UtNGsupCJZj7fp5c2vQNRvtUlFEsA5OfgU1dSLChwF4rrSs1tNPPl7ZOK26izvXcz9TrkQXVWJ0i7mc7+4vvUi6G8+mVeWgINImzEaDxqcByIiZgaCkWhFCDM0V5pRnWJNLHVOVTyiv6nOkmq+EPwhybR1UViv5NM4ZAAWHvKJSF4dGhEptAkCec8acGTEVxFL/EcGT6cX1hkkLf1Z5GOsAPuTpoRPcDjyeY94yHY4ZRjMt1glnhK8Rxzh1gUMJmWQP2Klv99gZgpIFomiDzbhtSAStVAVD3lPhbcUwojihpdD1C0cgmwcfh9oF1t0fOYJLk7cnY+njT/w6pFgxsxpEzm4iI3dIvgEhenvEnfLlYHOfNMbwc9I8CK0b1Bz1QwhW+oUIgoK3r+Cf2criVnHvuAZcDPyoEqMZYopCkMmPFgzdT3lKnY+Vg1U+X5KhV5M//8EZkpcxLmG2O6Qz49QQbLFqvDx4gxwQk6CRyQNpwJbv+wGZj+wUyvWSM7jqgO+qfkmbPRu5tUgwDOVD/zlw+TRYBIKnjF9J1NlPg2W42oYst/9e3Loz/LT5C3J1VeYEVy/a1rt4bk50IF+mpzLrWFNKEbjNJ4QnHJqHdfyOWpk3DZ2BHJ8zuDoFZweTjb4SlzEbKnpQZJG37eg5nudqrdSQq5AsTcb/0H2OW6ggoDEdEwbd5l3nopkWHSLas+Rpu3JcbYoISTQelKiy2kO0eIi7sfpaQTVScOJVD/QTWNNUPf8dqjJFc5wUT41ywHH1eX1b97SgFUOEAcHgHNiofdsZxLMcjXqLM0mGfbe4FSgaHkTKFd0CgErFwaDxQtHyAQm2kkJLaJKpaz6pcrzX448Bl75CsYZJgxx3zTeo1vW4UN/R4zqbhQg/shqj73Hy7L+mp6kKQeZZbifXMk5MDUz0YB89LucwYPm1eeS5xC40aEirp+5COz1TEDENTDGLUisvaSzm0bbVr+DrsQninuJpz36f92T/1Kh+Mu4n72y6UNaMDknhaYNY0YE0VmNhi2hNYNA3YrQAlNim+bzMjfubnSypstwYdl/gE39Mzp1ll1J1mhze2lQ2z06ss+pOqqmuFx4HULrbElTFFYKPHgwug2jzeWk1NEsyMihP6ND0SuR23bEyXVrkxeBy0uNNgksAWMiGQvxphWh7Xx2+YSgPj0CRdcJ5UusBcqvkGJDYFn1XsVakF0CAONcOa+azO+omhlmSjFVXsXiM0GWnlk6BdLM2FKnHEerapKmPihwNZF"}
